@@ -1,4 +1,26 @@
- // Cart functionality
+  // Create animated coffee beans background
+    function createCoffeeBeans() {
+      const container = document.getElementById('coffeeBeansContainer');
+      const beanCount = 15;
+      
+      for (let i = 0; i < beanCount; i++) {
+        const bean = document.createElement('div');
+        bean.className = 'coffee-bean';
+        
+        // Random position and animation delay
+        const left = Math.random() * 100;
+        const delay = Math.random() * 15;
+        const duration = 15 + Math.random() * 10;
+        
+        bean.style.left = `${left}vw`;
+        bean.style.animationDelay = `${delay}s`;
+        bean.style.animationDuration = `${duration}s`;
+        
+        container.appendChild(bean);
+      }
+    }
+
+    // Cart functionality
     let cart = [];
     const cartIcon = document.getElementById('cartIcon');
     const cartCount = document.getElementById('cartCount');
@@ -9,8 +31,127 @@
     const cartTotal = document.getElementById('cartTotal');
     const toast = document.getElementById('toast');
 
-    // Add to cart buttons
-    const addToCartButtons = document.querySelectorAll('.btn-cart');
+    // Sign In functionality
+    const signInBtn = document.getElementById('signInBtn');
+    const signinModal = document.getElementById('signinModal');
+    const signinOverlay = document.getElementById('signinOverlay');
+    const closeSignin = document.getElementById('closeSignin');
+    const signinForm = document.getElementById('signinForm');
+
+    // Order Online functionality
+    const orderOnlineBtn = document.getElementById('orderOnlineBtn');
+    const orderModal = document.getElementById('orderModal');
+    const orderOverlay = document.getElementById('orderOverlay');
+    const closeOrder = document.getElementById('closeOrder');
+    const orderForm = document.getElementById('orderForm');
+
+    // Open sign in modal
+    signInBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      signinModal.classList.add('active');
+      signinOverlay.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    });
+
+    // Close sign in modal
+    closeSignin.addEventListener('click', () => {
+      signinModal.classList.remove('active');
+      signinOverlay.classList.remove('active');
+      document.body.style.overflow = 'auto';
+    });
+
+    // Close sign in when clicking overlay
+    signinOverlay.addEventListener('click', () => {
+      signinModal.classList.remove('active');
+      signinOverlay.classList.remove('active');
+      document.body.style.overflow = 'auto';
+    });
+
+    // Sign in form submission
+    signinForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      // Get form values
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      const remember = document.getElementById('remember').checked;
+      
+      // In a real application, you would send this data to a server
+      console.log('Sign in attempt:', { email, password, remember });
+      
+      // Simple validation
+      if (email && password) {
+        showToast('Sign in successful!');
+        // Close modal after successful sign in
+        setTimeout(() => {
+          signinModal.classList.remove('active');
+          signinOverlay.classList.remove('active');
+          document.body.style.overflow = 'auto';
+        }, 1500);
+      } else {
+        showToast('Please fill in all required fields.');
+      }
+    });
+
+    // Social login buttons
+    document.querySelectorAll('.social-btn').forEach(button => {
+      button.addEventListener('click', function() {
+        const platform = this.querySelector('span').textContent;
+        showToast(`Sign in with ${platform} would be implemented here.`);
+      });
+    });
+
+    // Open order online modal
+    orderOnlineBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      orderModal.classList.add('active');
+      orderOverlay.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    });
+
+    // Close order online modal
+    closeOrder.addEventListener('click', () => {
+      orderModal.classList.remove('active');
+      orderOverlay.classList.remove('active');
+      document.body.style.overflow = 'auto';
+    });
+
+    // Close order online when clicking overlay
+    orderOverlay.addEventListener('click', () => {
+      orderModal.classList.remove('active');
+      orderOverlay.classList.remove('active');
+      document.body.style.overflow = 'auto';
+    });
+
+    // Order form submission
+    orderForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      // Get form values
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('orderEmail').value;
+      const phone = document.getElementById('phone').value;
+      const address = document.getElementById('address').value;
+      const city = document.getElementById('city').value;
+      const zip = document.getElementById('zip').value;
+      const delivery = document.getElementById('delivery').value;
+      
+      // In a real application, you would send this data to a server
+      console.log('Order placed:', { name, email, phone, address, city, zip, delivery });
+      
+      // Simple validation
+      if (name && email && phone && address && city && zip && delivery) {
+        showToast('Order placed successfully! You will receive a confirmation email shortly.');
+        // Close modal after successful order
+        setTimeout(() => {
+          orderModal.classList.remove('active');
+          orderOverlay.classList.remove('active');
+          document.body.style.overflow = 'auto';
+        }, 2000);
+      } else {
+        showToast('Please fill in all required fields.');
+      }
+    });
 
     // Open cart modal
     cartIcon.addEventListener('click', () => {
@@ -32,6 +173,9 @@
       cartOverlay.classList.remove('active');
       document.body.style.overflow = 'auto';
     });
+
+    // Add to cart buttons
+    const addToCartButtons = document.querySelectorAll('.btn-cart');
 
     // Add to cart functionality
     addToCartButtons.forEach(button => {
@@ -171,7 +315,10 @@
 
     // Scroll animation
     document.addEventListener('DOMContentLoaded', function() {
-      const animatedElements = document.querySelectorAll('.animate-on-scroll');
+      // Create coffee beans background
+      createCoffeeBeans();
+      
+      const animatedElements = document.querySelectorAll('.animate-on-scroll, .animate-on-scroll-left, .animate-on-scroll-right, .animate-on-scroll-zoom');
       
       const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {

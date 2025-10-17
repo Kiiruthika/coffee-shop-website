@@ -8,9 +8,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Karla:ital,wght@0,200..800;1,200..800&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Mozilla+Text:wght@200..700&family=Parisienne&family=Playfair:ital,opsz,wght@0,5..1200,300..900;1,5..1200,300..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Vollkorn:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
-\<link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css">
 </head>
 <body>
+  <!-- Animated Coffee Beans Background -->
+  <div id="coffeeBeansContainer"></div>
+
   <!-- header -->
   <header>
     <div class="container header-container">
@@ -19,16 +22,16 @@
         <div class="logo-text">MOCHA <span>VISTA</span></div>
       </a>
       <nav>
-        <ul>
+        <ul class="stagger-animation">
           <li><a href="#home">Home</a></li>
           <li><a href="#about">About</a></li>
           <li><a href="#products">Products</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
-      <div class="nav-buttons">
-        <a href="#" class="btn btn-secondary bounce-animation">Sign In</a>
-        <a href="#" class="btn btn-primary pulse-animation">Order Online</a>
+      <div class="nav-buttons stagger-animation">
+        <a href="#" class="btn btn-secondary bounce-animation" id="signInBtn">Sign In</a>
+        <a href="#" class="btn btn-primary pulse-animation" id="orderOnlineBtn">Order Online</a>
         <div class="cart-icon" id="cartIcon">
           <i class="fa-solid fa-cart-shopping"></i>
           <span class="cart-count" id="cartCount">0</span>
@@ -36,6 +39,142 @@
       </div>
     </div>
   </header>
+
+  <!-- Sign In Modal -->
+  <div class="signin-overlay" id="signinOverlay"></div>
+  <div class="signin-modal" id="signinModal">
+    <div class="signin-header">
+      <button class="close-signin" id="closeSignin">
+        <i class="fa-solid fa-times"></i>
+      </button>
+      <h2 class="signin-title">Welcome Back</h2>
+      <p class="signin-subtitle">Sign in to your Mocha Vista account</p>
+    </div>
+    <div class="signin-content">
+      <form id="signinForm">
+        <div class="form-group">
+          <label for="email" class="form-label">Email Address</label>
+          <input type="email" id="email" class="form-input" placeholder="Enter your email" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="password" class="form-label">Password</label>
+          <input type="password" id="password" class="form-input" placeholder="Enter your password" required>
+        </div>
+        
+        <div class="form-options">
+          <div class="remember-me">
+            <input type="checkbox" id="remember">
+            <label for="remember">Remember me</label>
+          </div>
+          <a href="#" class="forgot-password">Forgot password?</a>
+        </div>
+        
+        <button type="submit" class="btn btn-primary signin-btn">Sign In</button>
+        
+        <div class="divider">
+          <span class="divider-text">Or continue with</span>
+        </div>
+        
+        <div class="social-login">
+          <button type="button" class="social-btn">
+            <i class="fa-brands fa-google" style="color: #DB4437;"></i>
+            <span>Google</span>
+          </button>
+          <button type="button" class="social-btn">
+            <i class="fa-brands fa-facebook-f" style="color: #4267B2;"></i>
+            <span>Facebook</span>
+          </button>
+        </div>
+        
+        <p class="signup-link">
+          Don't have an account? <a href="#">Sign up</a>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Order Online Modal -->
+  <div class="order-overlay" id="orderOverlay"></div>
+  <div class="order-modal" id="orderModal">
+    <div class="order-header">
+      <button class="close-order" id="closeOrder">
+        <i class="fa-solid fa-times"></i>
+      </button>
+      <h2 class="order-title">Order Online</h2>
+      <p class="order-subtitle">Get your favorite coffee delivered to your doorstep</p>
+    </div>
+    <div class="order-content">
+      <form id="orderForm">
+        <div class="form-group">
+          <label for="name" class="form-label">Full Name</label>
+          <input type="text" id="name" class="form-input" placeholder="Enter your full name" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="email" class="form-label">Email Address</label>
+          <input type="email" id="orderEmail" class="form-input" placeholder="Enter your email" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="phone" class="form-label">Phone Number</label>
+          <input type="tel" id="phone" class="form-input" placeholder="Enter your phone number" required>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="address" class="form-label">Delivery Address</label>
+            <input type="text" id="address" class="form-input" placeholder="Enter your address" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="city" class="form-label">City</label>
+            <input type="text" id="city" class="form-input" placeholder="Enter your city" required>
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="zip" class="form-label">ZIP Code</label>
+            <input type="text" id="zip" class="form-input" placeholder="Enter ZIP code" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="delivery" class="form-label">Delivery Time</label>
+            <select id="delivery" class="form-select" required>
+              <option value="">Select delivery time</option>
+              <option value="asap">As soon as possible</option>
+              <option value="30min">Within 30 minutes</option>
+              <option value="1hour">Within 1 hour</option>
+              <option value="2hours">Within 2 hours</option>
+            </select>
+          </div>
+        </div>
+        
+        <div class="order-summary">
+          <h3 class="summary-title">Order Summary</h3>
+          <div class="summary-item">
+            <span>Ethiopian Yirgacheffe</span>
+            <span>$15.99</span>
+          </div>
+          <div class="summary-item">
+            <span>Delivery Fee</span>
+            <span>$2.99</span>
+          </div>
+          <div class="summary-total">
+            <span>Total</span>
+            <span>$18.98</span>
+          </div>
+        </div>
+        
+        <button type="submit" class="btn btn-primary order-btn">Place Order</button>
+        
+        <p style="text-align: center; color: var(--coffee-light); font-size: 0.9rem;">
+          By placing your order, you agree to our <a href="#" style="color: var(--coffee-accent);">Terms & Conditions</a>
+        </p>
+      </form>
+    </div>
+  </div>
 
   <!-- Cart Modal -->
   <div class="cart-overlay" id="cartOverlay"></div>
@@ -85,13 +224,13 @@
     <div class="container">
       <h2 class="section-title animate-on-scroll">Our Story</h2>
       <div class="about-content">
-        <div class="about-text animate-on-scroll">
+        <div class="about-text animate-on-scroll-left">
           <p>Mocha Vista began in 2010 with a simple mission: to source and roast the finest coffee beans from around the world while supporting sustainable farming practices.</p>
           <p>Our master roaster carefully crafts each batch to highlight the unique characteristics of the beans, creating complex flavor profiles that delight coffee enthusiasts.</p>
           <p>We believe in direct trade relationships with farmers, ensuring fair compensation and promoting environmental stewardship in coffee-growing regions.</p>
           <p>Visit our location to experience the aroma of freshly roasted beans and taste the difference that careful sourcing and roasting makes in every cup.</p>
         </div>
-        <div class="about-image animate-on-scroll">
+        <div class="about-image animate-on-scroll-right">
           <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Coffee shop interior at Mocha Vista">
         </div>
       </div>
@@ -107,7 +246,7 @@
         <p class="section-desc animate-on-scroll">Each batch is carefully roasted to highlight the unique characteristics of the beans.</p>
       </div>
       <div class="product-grid">
-        <div class="product-card animate-on-scroll">
+        <div class="product-card animate-on-scroll-zoom">
           <div class="product-img">
             <img src="https://images.unsplash.com/photo-1587734195503-904fca47e0e9?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Ethiopian Yirgacheffe">
           </div>
@@ -128,7 +267,7 @@
             <button class="btn btn-cart" data-id="1" data-name="Ethiopian Yirgacheffe" data-price="15.99" data-image="https://images.unsplash.com/photo-1587734195503-904fca47e0e9?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80">Add to Cart</button>
           </div>
         </div>
-        <div class="product-card animate-on-scroll">
+        <div class="product-card animate-on-scroll-zoom">
           <div class="product-img">
             <img src="https://images.unsplash.com/photo-1511537190424-bbbab87ac5eb?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Colombian Supremo">
           </div>
@@ -149,7 +288,7 @@
             <button class="btn btn-cart" data-id="2" data-name="Colombian Supremo" data-price="18.99" data-image="https://images.unsplash.com/photo-1511537190424-bbbab87ac5eb?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80">Add to Cart</button>
           </div>
         </div>
-        <div class="product-card animate-on-scroll">
+        <div class="product-card animate-on-scroll-zoom">
           <div class="product-img">
             <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Guatemalan Antigua">
           </div>
